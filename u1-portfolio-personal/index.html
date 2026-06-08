@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tarjeta profesional</title>
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<nav class="nav">
+		<div class="wrap">
+			<strong>Heber Yesid Daza Toloza</strong>
+			<div class="links">
+				<a href="#inicio">Inicio</a>
+				<a href="#sobre-mi">Quien soy</a>
+				<a href="#habilidades">Habilidades</a>
+				<a href="#contacto">Contacto</a>
+			</div>
+			<button class="theme" id="themeBtn" aria-label="Cambiar tema">🌙</button>
+		</div>
+	</nav>
+
+	<header class="wrap hero" id="inicio">
+		<div class="hero-card">
+			<h1>Heber Yesid Daza Toloza</h1>
+			<p>Estudiante de Ingenieria en Sistemas | Apasionado por el desarrollo web, el aprendizaje constante y los proyectos con impacto real.</p>
+			<div class="hero-actions">
+				<a class="cta" href="#contacto">Contactarme</a>
+				<a class="cta alt" href="#habilidades">Ver habilidades</a>
+			</div>
+		</div>
+		<img class="avatar" src="img/avatar.jpeg" alt="Avatar de ejemplo">
+	</header>
+
+	<main class="wrap">
+		<section id="sobre-mi">
+			<div class="section-head">
+				<div>
+					<span class="tag">Presentacion</span>
+					<h2 class="section-title">¿Quien soy?</h2>
+				</div>
+			</div>
+			<div class="about-grid">
+				<article class="panel">
+					<p>Soy una persona curiosa, responsable y con muchas ganas de seguir creciendo en el area tecnologica. Actualmente estudio Ingenieria en Sistemas y me interesa crear soluciones utiles, claras y bien pensadas. Disfruto aprender por mi cuenta, trabajar en equipo y convertir ideas en proyectos concretos. Me motiva mejorar cada dia, entender como funcionan las herramientas digitales y aplicar ese conocimiento en paginas web, aplicaciones y propuestas que ayuden a otras personas a resolver problemas reales.</p>
+					<p class="more" id="moreText">Ademas de mi formacion academica, me gusta participar en retos practicos donde pueda poner a prueba mi creatividad y mi capacidad de analisis. Me interesa combinar diseno, logica y comunicacion para construir experiencias simples y agradables. En esta pagina deje informacion de ejemplo para que puedas reemplazarla facilmente con tus propios datos personales, academicos y profesionales.</p>
+					<button class="cta" id="moreBtn" type="button">Leer mas</button>
+				</article>
+				<div class="panel">
+					<h3>Datos rapidos</h3>
+					<ul class="list">
+						<li>Ciudad: Cúcuta, Colombia</li>
+						<li>Carrera: Ingenieria en Sistemas</li>
+						<li>Semestre: 7to semestre</li>
+						<li>Idioma: Espanol e ingles</li>
+						<li>Meta actual: crear mi portafolio profesional</li>
+					</ul>
+					<h3>Datos curiosos</h3>
+					<ul class="curiosities">
+						<li>Aprendo mejor construyendo proyectos reales.</li>
+						<li>Me gusta escuchar musica mientras programo.</li>
+						<li>Disfruto explicar tecnologia de forma sencilla.</li>
+					</ul>
+					<h3>Nivel de dominio</h3>
+					<div class="bars">
+						<div class="bar"><span><b>HTML y CSS</b><small>90%</small></span><div class="track"><div class="fill" style="width:90%"></div></div></div>
+						<div class="bar"><span><b>JavaScript</b><small>75%</small></span><div class="track"><div class="fill" style="width:75%"></div></div></div>
+						<div class="bar"><span><b>Trabajo en equipo</b><small>85%</small></span><div class="track"><div class="fill" style="width:85%"></div></div></div>
+						<div class="bar"><span><b>Comunicacion</b><small>80%</small></span><div class="track"><div class="fill" style="width:80%"></div></div></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="habilidades">
+			<div class="section-head">
+				<div>
+					<span class="tag">Conocimientos e intereses</span>
+					<h2 class="section-title">Habilidades e intereses</h2>
+				</div>
+				<strong class="count">Mostrando <span id="count">6</span> tarjetas</strong>
+			</div>
+			<div class="filters" id="filters">
+				<button class="active" data-filter="all" type="button">Todas</button>
+				<button data-filter="tecnico" type="button">Tecnico</button>
+				<button data-filter="academico" type="button">Academico</button>
+				<button data-filter="personal" type="button">Personal</button>
+			</div>
+			<div class="skills" id="cards">
+				<article class="skill" data-cat="tecnico"><div class="icon">💻</div><h3>Desarrollo web</h3><p>Me interesa crear sitios claros, rapidos y adaptables para distintos dispositivos.</p></article>
+				<article class="skill" data-cat="tecnico"><div class="icon">🗄️</div><h3>Bases de datos</h3><p>Entiendo estructuras basicas para organizar informacion y consultarla de forma eficiente.</p></article>
+				<article class="skill" data-cat="academico"><div class="icon">📚</div><h3>Investigacion</h3><p>Disfruto buscar informacion confiable y convertirla en ideas utiles para mis proyectos.</p></article>
+				<article class="skill" data-cat="academico"><div class="icon">🧠</div><h3>Aprendizaje continuo</h3><p>Siempre aparto tiempo para practicar nuevas herramientas y mejorar mis fundamentos.</p></article>
+				<article class="skill" data-cat="personal"><div class="icon">🎵</div><h3>Musica</h3><p>La musica me ayuda a concentrarme y a mantener un ritmo agradable al estudiar.</p></article>
+				<article class="skill" data-cat="personal"><div class="icon">🌍</div><h3>Idiomas y cultura</h3><p>Me interesa conocer nuevas formas de comunicar ideas y conectar con otras personas.</p></article>
+			</div>
+		</section>
+
+		<section id="contacto">
+			<div class="section-head">
+				<div>
+					<span class="tag">Hablemos</span>
+					<h2 class="section-title">Contacto</h2>
+				</div>
+			</div>
+			<div class="contact-grid">
+				<div class="contact-box">
+					<form id="contactForm" novalidate>
+						<div class="field">
+							<label for="name">Nombre completo</label>
+							<input id="name" name="name" placeholder="Ej: Ana Perez" required>
+							<small class="error" id="nameError"></small>
+						</div>
+						<div class="field">
+							<label for="email">Correo electronico</label>
+							<input id="email" name="email" type="email" placeholder="Ej: ana@email.com" required>
+							<small class="error" id="emailError"></small>
+						</div>
+						<div class="field">
+							<label for="subject">Asunto</label>
+							<input id="subject" name="subject" placeholder="Ej: Propuesta de colaboracion" required>
+							<small class="error" id="subjectError"></small>
+						</div>
+						<div class="field">
+							<label for="message">Mensaje</label>
+							<textarea id="message" name="message" placeholder="Escribe un mensaje de al menos 20 caracteres" required></textarea>
+							<small class="error" id="messageError"></small>
+						</div>
+						<button type="submit">Enviar mensaje</button>
+						<p class="ok" id="okMsg"></p>
+					</form>
+				</div>
+				<aside class="contact-box">
+					<h3>Otras formas de contacto</h3>
+					<div class="social">
+						<a href="https://www.linkedin.com/in/heberyesid/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+						<a href="https://github.com/HeberYesid" target="_blank" rel="noopener noreferrer">GitHub</a>
+						<a href="https://www.instagram.com/elonmusk/?hl=es" target="_blank" rel="noopener noreferrer">Instagram</a>
+					</div>
+					
+					</div>
+				</aside>
+			</div>
+		</section>
+	</main>
+
+	<footer class="wrap foot">
+		<div>
+			<h3>Heber Yesid Daza Toloza | <span id="year"></span></h3>
+			<p>"Crear algo sencillo y bien hecho siempre vale la pena"</p>
+			<div class="foot-nav">
+				<a href="#inicio">Inicio</a>
+				<a href="#sobre-mi">Quien soy</a>
+				<a href="#habilidades">Habilidades</a>
+				<a href="#contacto">Contacto</a>
+			</div>
+		</div>
+		<button class="top" id="topBtn" type="button">↑ Volver arriba</button>
+	</footer>
+
+	<script>
+		const root=document.documentElement,themeBtn=document.getElementById('themeBtn'),moreBtn=document.getElementById('moreBtn'),moreText=document.getElementById('moreText'),filterBox=document.getElementById('filters'),cards=[...document.querySelectorAll('.skill')],count=document.getElementById('count'),form=document.getElementById('contactForm'),okMsg=document.getElementById('okMsg'),nameInput=document.getElementById('name'),emailInput=document.getElementById('email'),subjectInput=document.getElementById('subject'),messageInput=document.getElementById('message'),fields={name:{input:nameInput,el:document.getElementById('nameError'),msg:v=>v.trim()?'' :'Ingresa tu nombre completo.'},email:{input:emailInput,el:document.getElementById('emailError'),msg:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Ingresa un correo valido.'},subject:{input:subjectInput,el:document.getElementById('subjectError'),msg:v=>v.trim().length>=5?'':'El asunto debe tener al menos 5 caracteres.'},message:{input:messageInput,el:document.getElementById('messageError'),msg:v=>v.trim().length>=20?'':'El mensaje debe tener al menos 20 caracteres.'}};
+		document.getElementById('year').textContent=new Date().getFullYear();
+		document.getElementById('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+		themeBtn.onclick=()=>{root.classList.toggle('dark');themeBtn.textContent=root.classList.contains('dark')?'☀️':'🌙'};
+		moreBtn.onclick=()=>{moreText.classList.toggle('show');moreBtn.textContent=moreText.classList.contains('show')?'Leer menos':'Leer mas'};
+		filterBox.onclick=e=>{if(e.target.tagName!=='BUTTON')return;document.querySelector('.filters .active').classList.remove('active');e.target.classList.add('active');const f=e.target.dataset.filter;let visible=0;cards.forEach(card=>{const show=f==='all'||card.dataset.cat===f;card.hidden=!show;visible+=show});count.textContent=visible};
+		const validate=id=>{const field=fields[id],error=field.msg(field.input.value);field.el.textContent=error;return !error};
+		Object.keys(fields).forEach(id=>fields[id].input.addEventListener('input',()=>validate(id)));
+		form.onsubmit=e=>{e.preventDefault();const valid=Object.keys(fields).every(validate);if(!valid)return;okMsg.textContent=`¡Gracias por tu mensaje, ${nameInput.value.trim()}!`;okMsg.classList.add('show');form.reset();Object.values(fields).forEach(f=>f.el.textContent='')};
+	</script>
+</body>
+</html>

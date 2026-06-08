@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Nova Mind — Asistente Personal con IA</title>
+	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<!-- Token: 02230131061-2026A -->
+
+	<nav id="nav-principal" class="nav-principal">
+		<div class="contenedor nav-contenido">
+			<a href="#seccion-hero" class="nav-logo">Nova Mind</a>
+			<div class="nav-enlaces">
+				<a href="#seccion-caracteristicas" class="nav-enlace">Características</a>
+				<a href="#seccion-funcionamiento" class="nav-enlace">Cómo funciona</a>
+				<a href="#seccion-precios" class="nav-enlace">Precios</a>
+				<a href="#seccion-testimonios" class="nav-enlace">Testimonios</a>
+				<a href="#seccion-contacto" class="nav-enlace">Contacto</a>
+			</div>
+			<button id="btn-tema" class="btn-tema" type="button" aria-label="Cambiar tema">🌙</button>
+		</div>
+	</nav>
+
+	<section id="seccion-hero" class="seccion-hero">
+		<div class="contenedor hero-grid">
+			<div class="hero-contenido">
+				<p class="saludo" id="saludo"></p>
+				<h1 class="titulo-hero">Nova Mind</h1>
+				<p class="hero-eslogan">Tu asistente personal con IA que organiza tareas, correos<br>y reuniones para que tú te enfoques en lo importante.</p>
+				<a href="#seccion-precios" class="btn-cta">Conoce nuestros planes</a>
+			</div>
+			<div class="hero-imagen">
+				<img src="img/nova-mind-app.svg" alt="Nova Mind - Interfaz del asistente inteligente">
+			</div>
+		</div>
+	</section>
+
+	<section id="seccion-caracteristicas" class="seccion-caracteristicas">
+		<div class="contenedor">
+			<h2 class="titulo-caracteristicas">Características</h2>
+			<div class="filtros-contenedor">
+				<div class="filtros" id="filtros-caracteristicas">
+					<button class="filtro-btn activo" data-filtro="todas" type="button">Todas</button>
+					<button class="filtro-btn" data-filtro="core" type="button">Core</button>
+					<button class="filtro-btn" data-filtro="integracion" type="button">Integración</button>
+					<button class="filtro-btn" data-filtro="seguridad" type="button">Seguridad</button>
+				</div>
+				<p class="contador-tarjetas">Mostrando <span id="contador-tarjetas">7</span> de 7</p>
+			</div>
+			<div class="tarjetas-grid" id="tarjetas-caracteristicas">
+				<article class="tarjeta" data-categoria="core">
+					<div class="tarjeta-icono">📋</div>
+					<h3>Gestión Inteligente de Tareas</h3>
+					<p>Nova Mind prioriza y organiza tus tareas automáticamente usando inteligencia artificial avanzada. Nunca más olvides una fecha límite importante en tu flujo de trabajo diario.</p>
+				</article>
+				<article class="tarjeta" data-categoria="core">
+					<div class="tarjeta-icono">📧</div>
+					<h3>Organización de Correos</h3>
+					<p>Clasifica, filtra y resume tus correos electrónicos en cuestión de segundos con precisión. Responde más rápido con sugerencias inteligentes generadas por IA contextual.</p>
+				</article>
+				<article class="tarjeta" data-categoria="core">
+					<div class="tarjeta-icono">📅</div>
+					<h3>Planificación de Reuniones</h3>
+					<p>Coordina horarios y agenda reuniones sin conflictos de manera completamente automática. Obtén resúmenes detallados y puntos de acción tras cada reunión finalizada.</p>
+				</article>
+				<article class="tarjeta" data-categoria="integracion">
+					<div class="tarjeta-icono">🔗</div>
+					<h3>Sincronización con Gmail</h3>
+					<p>Conecta tu cuenta de Gmail para gestionar correos directamente desde Nova Mind sin complicaciones. Toda tu comunicación centralizada en un solo lugar accesible siempre.</p>
+				</article>
+				<article class="tarjeta" data-categoria="integracion">
+					<div class="tarjeta-icono">🔄</div>
+					<h3>Integración con Calendar</h3>
+					<p>Sincroniza eventos y reuniones con tu calendario de Google existente al instante. Los cambios se reflejan en tiempo real en ambas plataformas conectadas automáticamente.</p>
+				</article>
+				<article class="tarjeta" data-categoria="seguridad">
+					<div class="tarjeta-icono">🔒</div>
+					<h3>Cifrado de Extremo a Extremo</h3>
+					<p>Toda tu información está protegida con cifrado estándar AES-256 de nivel militar. Ni siquiera nosotros podemos acceder a tus datos personales almacenados jamás.</p>
+				</article>
+				<article class="tarjeta" data-categoria="seguridad">
+					<div class="tarjeta-icono">🛡️</div>
+					<h3>Autenticación Multifactor</h3>
+					<p>Protege tu cuenta con verificación en dos pasos y biometría avanzada integrada. Acceso seguro garantizado desde cualquier dispositivo autorizado por ti en todo momento.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section id="seccion-funcionamiento" class="seccion-funcionamiento">
+		<div class="contenedor">
+			<h2 class="titulo-funcionamiento">Cómo Funciona</h2>
+			<div class="pasos-contenedor">
+				<div class="paso" data-paso="0">
+					<div class="paso-cabecera">
+						<span class="paso-numero">1</span>
+						<div class="paso-conector"></div>
+					</div>
+					<h3 class="paso-titulo">Conecta tus cuentas</h3>
+					<p class="paso-descripcion">Vincula tus servicios de correo, calendario y gestión de tareas en minutos. Nova Mind se integra con las principales plataformas del mercado actual.</p>
+					<div class="paso-detalle">
+						<p>Nova Mind utiliza protocolos OAuth 2.0 para conectarse de forma segura con tus servicios favoritos como Gmail, Outlook y Google Calendar. No almacenamos tus credenciales en ningún momento del proceso.</p>
+					</div>
+				</div>
+				<div class="paso" data-paso="1">
+					<div class="paso-cabecera">
+						<span class="paso-numero">2</span>
+						<div class="paso-conector"></div>
+					</div>
+					<h3 class="paso-titulo">La IA analiza tu flujo</h3>
+					<p class="paso-descripcion">Nuestro motor de inteligencia artificial estudia tus patrones de trabajo y comunicación. Identifica prioridades, urgencias y oportunidades de optimización.</p>
+					<div class="paso-detalle">
+						<p>El análisis se realiza en tiempo real usando modelos de procesamiento de lenguaje natural entrenados para entornos laborales. Los resultados mejoran continuamente con el uso diario de la plataforma.</p>
+					</div>
+				</div>
+				<div class="paso" data-paso="2">
+					<div class="paso-cabecera">
+						<span class="paso-numero">3</span>
+						<div class="paso-conector"></div>
+					</div>
+					<h3 class="paso-titulo">Organización automática</h3>
+					<p class="paso-descripcion">Nova Mind clasifica correos, programa reuniones y ordena tareas sin intervención manual. Todo se adapta a tu estilo de trabajo personal cada día.</p>
+					<div class="paso-detalle">
+						<p>El sistema aprende tus preferencias de organización: horarios productivos, prioridades de contactos y métodos de categorización personalizados. Puedes ajustar las reglas cuando lo necesites.</p>
+					</div>
+				</div>
+				<div class="paso" data-paso="3">
+					<div class="paso-cabecera">
+						<span class="paso-numero">4</span>
+					</div>
+					<h3 class="paso-titulo">Tu día optimizado</h3>
+					<p class="paso-descripcion">Recibe un plan diario inteligente con las tareas prioritarias y el tiempo óptimo para cada actividad. Maximiza tu productividad sin esfuerzo alguno.</p>
+					<div class="paso-detalle">
+						<p>Cada mañana recibes un briefing personalizado con tu agenda, tareas pendientes por prioridad y sugerencias de bloques de tiempo para trabajo profundo y concentrado.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="seccion-precios" class="seccion-precios">
+		<div class="contenedor">
+			<h2 class="titulo-precios">Planes y Precios</h2>
+			<div class="periodo-toggle">
+				<span class="periodo-label" id="label-mensual">Mensual</span>
+				<label class="interruptor">
+					<input type="checkbox" id="toggle-periodo">
+					<span class="interruptor-slider"></span>
+				</label>
+				<span class="periodo-label" id="label-anual">Anual <small class="descuento-badge">-20%</small></span>
+			</div>
+			<div class="planes-grid">
+				<article class="plan">
+					<h3 class="plan-nombre">Gratuito</h3>
+					<div class="plan-precio">
+						<span class="precio-simbolo">$</span>
+						<span class="precio-valor" data-mensual="0">0</span>
+						<span class="precio-periodo">/mes</span>
+					</div>
+					<ul class="plan-beneficios">
+						<li>Hasta 50 tareas al mes</li>
+						<li>1 cuenta de correo</li>
+						<li>Calendario básico</li>
+						<li>Resúmenes semanales</li>
+						<li>Soporte por correo electrónico</li>
+					</ul>
+					<button class="btn-plan" data-plan="Gratuito" type="button">Empezar gratis</button>
+				</article>
+				<article class="plan plan-destacado">
+					<span class="plan-recomendado">Recomendado</span>
+					<h3 class="plan-nombre">Pro</h3>
+					<div class="plan-precio">
+						<span class="precio-simbolo">$</span>
+						<span class="precio-valor" data-mensual="29">29</span>
+						<span class="precio-periodo">/mes</span>
+					</div>
+					<ul class="plan-beneficios">
+						<li>Tareas ilimitadas</li>
+						<li>5 cuentas de correo</li>
+						<li>Calendario avanzado con IA</li>
+						<li>Resúmenes diarios personalizados</li>
+						<li>Soporte prioritario 24/7</li>
+						<li>Integraciones premium</li>
+					</ul>
+					<button class="btn-plan btn-plan-destacado" data-plan="Pro" type="button">Elegir Pro</button>
+				</article>
+				<article class="plan">
+					<h3 class="plan-nombre">Empresarial</h3>
+					<div class="plan-precio">
+						<span class="precio-simbolo">$</span>
+						<span class="precio-valor" data-mensual="79">79</span>
+						<span class="precio-periodo">/mes</span>
+					</div>
+					<ul class="plan-beneficios">
+						<li>Todo lo del plan Pro</li>
+						<li>Usuarios ilimitados</li>
+						<li>Panel de administración</li>
+						<li>API personalizada</li>
+						<li>Cifrado empresarial AES-256</li>
+						<li>Gestor de cuenta dedicado</li>
+					</ul>
+					<button class="btn-plan" data-plan="Empresarial" type="button">Contactar ventas</button>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<div class="modal-plan" id="modal-plan">
+		<div class="modal-plan-contenido">
+			<p id="modal-plan-mensaje"></p>
+			<button class="btn-cta" id="modal-plan-cerrar" type="button">Entendido</button>
+		</div>
+	</div>
+
+	<section id="seccion-testimonios" class="seccion-testimonios">
+		<div class="contenedor">
+			<h2 class="titulo-testimonios">Testimonios</h2>
+			<div class="carrusel">
+				<div class="carrusel-ventana">
+					<div class="carrusel-pista" id="carrusel-pista">
+						<div class="testimonio" data-indice="0">
+							<div class="testimonio-estrellas">★★★★★</div>
+							<p class="testimonio-texto">"Nova Mind transformó por completo la forma en que gestiono mis equipos de trabajo cada día. Antes perdía horas organizando correos y reuniones, pero ahora todo fluye de manera automática y mis jornadas son mucho más productivas y eficientes."</p>
+							<div class="testimonio-autor">
+								<strong>María López</strong>
+								<span>Directora de Proyectos, TechFlow Solutions</span>
+							</div>
+						</div>
+						<div class="testimonio" data-indice="1">
+							<div class="testimonio-estrellas">★★★★★</div>
+							<p class="testimonio-texto">"Implementamos Nova Mind en toda la empresa y la productividad aumentó un treinta por ciento en solo el primer mes. La organización automática de tareas y el resumen inteligente de correos son funcionalidades que ya no podemos dejar de utilizar nunca."</p>
+							<div class="testimonio-autor">
+								<strong>Carlos Mendoza</strong>
+								<span>CEO, Startup Hub</span>
+							</div>
+						</div>
+						<div class="testimonio" data-indice="2">
+							<div class="testimonio-estrellas">★★★★☆</div>
+							<p class="testimonio-texto">"Como freelancer manejo múltiples clientes a la vez y Nova Mind me ayuda a mantener todo siempre bajo perfecto control. La planificación inteligente de reuniones ha eliminado por completo los conflictos de horarios en mi agenda profesional de manera impresionante."</p>
+							<div class="testimonio-autor">
+								<strong>Ana Gutiérrez</strong>
+								<span>Freelancer, Diseño Creativo AG</span>
+							</div>
+						</div>
+						<div class="testimonio" data-indice="3">
+							<div class="testimonio-estrellas">★★★★★</div>
+							<p class="testimonio-texto">"La integración con nuestras herramientas existentes fue completamente impecable y sin fricciones desde el primer día de implementación. El cifrado de extremo a extremo nos dio la confianza necesaria para migrar toda nuestra gestión de proyectos corporativos a Nova Mind."</p>
+							<div class="testimonio-autor">
+								<strong>Roberto Díaz</strong>
+								<span>Gerente de Operaciones, LogiCorp</span>
+							</div>
+						</div>
+						<div class="testimonio" data-indice="4">
+							<div class="testimonio-estrellas">★★★★☆</div>
+							<p class="testimonio-texto">"Uso Nova Mind para coordinar proyectos de investigación con colegas internacionales en diferentes zonas horarias alrededor del mundo. Los resúmenes automáticos de reuniones y la priorización inteligente de tareas me ahorran varias horas altamente productivas cada semana."</p>
+							<div class="testimonio-autor">
+								<strong>Laura Sánchez</strong>
+								<span>Investigadora, Universidad Central</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="carrusel-controles">
+					<button class="carrusel-btn" id="btn-anterior" type="button" aria-label="Testimonio anterior">&#8592;</button>
+					<div class="carrusel-indicadores" id="carrusel-indicadores">
+						<span class="indicador activo" data-indice="0"></span>
+						<span class="indicador" data-indice="1"></span>
+						<span class="indicador" data-indice="2"></span>
+						<span class="indicador" data-indice="3"></span>
+						<span class="indicador" data-indice="4"></span>
+					</div>
+					<button class="carrusel-btn" id="btn-siguiente" type="button" aria-label="Testimonio siguiente">&#8594;</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="seccion-contacto" class="seccion-contacto">
+		<div class="contenedor">
+			<h2 class="titulo-contacto">Contacto</h2>
+			<form id="formulario-contacto" class="formulario" novalidate>
+				<div class="campo">
+					<label for="campo-nombre">Nombre</label>
+					<input type="text" id="campo-nombre" name="nombre" placeholder="Tu nombre completo" required>
+					<small class="campo-error" id="error-nombre"></small>
+				</div>
+				<div class="campo">
+					<label for="campo-correo">Correo electrónico</label>
+					<input type="email" id="campo-correo" name="correo" placeholder="tu@correo.com" required>
+					<small class="campo-error" id="error-correo"></small>
+				</div>
+				<div class="campo">
+					<label for="campo-asunto">Asunto</label>
+					<input type="text" id="campo-asunto" name="asunto" placeholder="Asunto del mensaje" required>
+					<small class="campo-error" id="error-asunto"></small>
+				</div>
+				<div class="campo">
+					<label for="campo-mensaje">Mensaje</label>
+					<textarea id="campo-mensaje" name="mensaje" placeholder="Escribe tu mensaje (mínimo 20 caracteres)" required></textarea>
+					<small class="campo-error" id="error-mensaje"></small>
+				</div>
+				<button type="submit" class="btn-cta">Enviar mensaje</button>
+				<div class="confirmacion-envio" id="confirmacion-envio"></div>
+			</form>
+		</div>
+	</section>
+
+	<footer id="seccion-footer" class="pie-pagina">
+		<div class="contenedor pie-contenido">
+			<div class="pie-info">
+				<h3 class="pie-logo">Nova Mind</h3>
+				<p>Nova Mind &copy; Empresa X &middot; <span id="anio-footer"></span></p>
+			</div>
+			<nav class="pie-enlaces">
+				<a href="#seccion-caracteristicas">Características</a>
+				<a href="#seccion-funcionamiento">Cómo funciona</a>
+				<a href="#seccion-precios">Precios</a>
+				<a href="#seccion-testimonios">Testimonios</a>
+				<a href="#seccion-contacto">Contacto</a>
+			</nav>
+			<div class="pie-redes">
+				<a href="#" aria-label="Twitter">Twitter</a>
+				<a href="#" aria-label="LinkedIn">LinkedIn</a>
+				<a href="#" aria-label="Instagram">Instagram</a>
+			</div>
+			<button class="btn-volver-inicio" id="btn-volver-inicio" type="button" aria-label="Volver al inicio">↑ Inicio</button>
+		</div>
+	</footer>
+
+	<script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1303 @@
+/* ============================================================
+   AcademiaPro - Hoja de Estilos Principal
+   Plataforma de Registro de Estudiantes
+   ============================================================ */
+
+/* ============================================================
+   0. VARIABLES DEL SISTEMA DE DISEÑO
+   ============================================================ */
+:root {
+  /* Paleta de colores principal */
+  --color-bg: hsl(222, 47%, 7%);
+  --color-bg-2: hsl(222, 40%, 10%);
+  --color-surface: hsl(222, 35%, 13%);
+  --color-surface-2: hsl(222, 30%, 17%);
+  --color-border: hsl(222, 25%, 23%);
+  --color-border-focus: hsl(262, 83%, 68%);
+
+  /* Colores de acento */
+  --color-primary: hsl(262, 83%, 63%);
+  --color-primary-dark: hsl(262, 83%, 52%);
+  --color-primary-glow: hsl(262, 83%, 63%, 0.35);
+  --color-secondary: hsl(194, 100%, 56%);
+  --color-accent: hsl(326, 100%, 65%);
+
+  /* Texto */
+  --color-text-1: hsl(220, 20%, 96%);
+  --color-text-2: hsl(220, 15%, 70%);
+  --color-text-3: hsl(220, 10%, 50%);
+  --color-text-muted: hsl(220, 10%, 40%);
+
+  /* Estados */
+  --color-success: hsl(152, 69%, 55%);
+  --color-success-bg: hsl(152, 69%, 10%);
+  --color-error: hsl(0, 85%, 62%);
+  --color-error-bg: hsl(0, 85%, 10%);
+  --color-warning: hsl(38, 95%, 60%);
+
+  /* Gradientes */
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(262, 83%, 63%),
+    hsl(194, 100%, 56%)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    hsl(326, 100%, 65%),
+    hsl(262, 83%, 63%)
+  );
+  --gradient-bg: linear-gradient(
+    160deg,
+    hsl(222, 47%, 7%) 0%,
+    hsl(240, 40%, 9%) 100%
+  );
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px hsl(222, 47%, 4%, 0.4);
+  --shadow-md: 0 4px 16px hsl(222, 47%, 4%, 0.5);
+  --shadow-lg: 0 8px 32px hsl(222, 47%, 4%, 0.6);
+  --shadow-glow: 0 0 24px hsl(262, 83%, 63%, 0.25);
+  --shadow-input-focus:
+    0 0 0 3px hsl(262, 83%, 63%, 0.22), 0 0 12px hsl(262, 83%, 63%, 0.12);
+
+  /* Tipografía */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Espaciado */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Bordes */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transiciones */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --max-width-form: 780px;
+  --max-width-hero: 900px;
+}
+
+/* ============================================================
+   1. RESET Y BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--gradient-bg);
+  color: var(--color-text-1);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Clase utilitaria para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   2. TIPOGRAFÍA
+   ============================================================ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Texto con gradiente */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   3. HEADER
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: hsl(222, 47%, 7%, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-md) var(--spacing-xl);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-1);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+.logo:hover {
+  opacity: 0.85;
+  color: var(--color-text-1);
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+}
+.logo-text strong {
+  color: var(--color-primary);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nav-link {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  color: var(--color-text-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+.nav-link:hover {
+  color: var(--color-text-1);
+  background: var(--color-surface);
+}
+
+.nav-link--cta {
+  background: var(--gradient-primary);
+  color: white !important;
+  font-weight: 600;
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+.nav-link--cta:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   4. HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Fondo animado del hero */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      hsl(262, 83%, 63%, 0.25) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 80% 50%,
+      hsl(194, 100%, 56%, 0.12) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 40% at 20% 80%,
+      hsl(326, 100%, 65%, 0.1) 0%,
+      transparent 60%
+    );
+  animation: heroPulse 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes heroPulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-content {
+  position: relative;
+  max-width: var(--max-width-hero);
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: hsl(262, 83%, 63%, 0.15);
+  border: 1px solid hsl(262, 83%, 63%, 0.35);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-lg);
+  letter-spacing: 0.01em;
+  animation: fadeInDown 0.6s ease both;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--color-text-1);
+  margin-bottom: var(--spacing-md);
+  animation: fadeInDown 0.6s 0.1s ease both;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--color-text-2);
+  max-width: 560px;
+  margin: 0 auto var(--spacing-2xl);
+  animation: fadeInDown 0.6s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-2xl);
+  animation: fadeInDown 0.6s 0.3s ease both;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* ============================================================
+   5. LAYOUT DEL FORMULARIO
+   ============================================================ */
+.main-wrapper {
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-3xl);
+}
+
+.form-container {
+  max-width: var(--max-width-form);
+  margin: 0 auto;
+  animation: fadeInUp 0.7s 0.2s ease both;
+}
+
+/* Barra de progreso */
+.progress-bar {
+  position: relative;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-full);
+  height: 8px;
+  margin-bottom: var(--spacing-xl);
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  width: 0%;
+  transition: width var(--transition-slow);
+  box-shadow: 0 0 12px hsl(262, 83%, 63%, 0.5);
+}
+
+.progress-text {
+  position: absolute;
+  right: 0;
+  top: -1.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+
+/* Cabecera del formulario */
+.form-header {
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.form-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--color-text-1);
+  margin-bottom: var(--spacing-xs);
+}
+
+.form-subtitle {
+  color: var(--color-text-2);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   6. FIELDSETS
+   ============================================================ */
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-fieldset {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  transition: border-color var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-fieldset::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    hsl(262, 83%, 63%, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.form-fieldset:focus-within {
+  border-color: hsl(262, 83%, 63%, 0.5);
+  box-shadow: var(--shadow-glow);
+}
+
+.fieldset-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-1);
+  padding: 0 var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+  /* Separar del borde del fieldset */
+  float: left;
+  width: 100%;
+}
+
+.legend-icon {
+  font-size: 1.15rem;
+  filter: drop-shadow(0 0 6px hsl(262, 83%, 63%, 0.5));
+}
+
+/* ============================================================
+   7. GRILLAS DE CAMPOS
+   ============================================================ */
+.fields-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  clear: both;
+}
+
+.fields-grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.field-group--full {
+  grid-column: 1 / -1;
+}
+
+/* ============================================================
+   8. GRUPOS DE CAMPO (input, label, hint, error)
+   ============================================================ */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-1);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.required-star {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+}
+
+.optional-tag {
+  font-size: 0.75rem;
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-3);
+  line-height: 1.4;
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--color-error);
+  font-weight: 500;
+  min-height: 1em;
+  display: block;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all var(--transition-fast);
+}
+
+.field-error:not(:empty) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   9. INPUTS BASE
+   ============================================================ */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--color-text-1);
+  transition: all var(--transition-normal);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field-input:hover:not(:disabled) {
+  border-color: hsl(222, 25%, 32%);
+  background: hsl(222, 30%, 18%);
+}
+
+.field-input:focus {
+  border-color: var(--color-border-focus);
+  background: hsl(222, 30%, 15%);
+  box-shadow: var(--shadow-input-focus);
+}
+
+/* Estado de validez */
+.field-input:valid:not(:placeholder-shown):not([type="date"]):not(select) {
+  border-color: hsl(152, 69%, 45%);
+}
+
+.field-input.is-invalid {
+  border-color: var(--color-error) !important;
+  background: hsl(0, 85%, 8%);
+  box-shadow: 0 0 0 3px hsl(0, 85%, 62%, 0.15);
+}
+
+.field-input.is-valid {
+  border-color: var(--color-success) !important;
+}
+
+/* Icono dentro del input */
+.input-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   10. SELECT
+   ============================================================ */
+.field-select {
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.field-select option {
+  background: var(--color-surface-2);
+  color: var(--color-text-1);
+}
+
+.select-arrow {
+  right: 0.85rem;
+  pointer-events: none;
+  color: var(--color-text-3);
+  font-size: 1rem;
+}
+
+/* ============================================================
+   11. TEXTAREA
+   ============================================================ */
+.field-textarea {
+  resize: vertical;
+  min-height: 110px;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.char-counter {
+  font-size: 0.75rem;
+  color: var(--color-text-3);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.char-counter.near-limit {
+  color: var(--color-warning);
+}
+.char-counter.at-limit {
+  color: var(--color-error);
+}
+
+/* ============================================================
+   12. TOGGLE PASSWORD
+   ============================================================ */
+.toggle-password {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--color-text-2);
+}
+
+.toggle-password:hover {
+  opacity: 1;
+}
+.toggle-password:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ============================================================
+   13. FORTALEZA DE CONTRASEÑA
+   ============================================================ */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 22px;
+  margin-top: 2px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  transition: background var(--transition-normal);
+}
+
+/* Estados de fortaleza */
+.strength-bars.strength-1 .strength-bar:nth-child(1) {
+  background: var(--color-error);
+}
+.strength-bars.strength-2 .strength-bar:nth-child(-n + 2) {
+  background: var(--color-warning);
+}
+.strength-bars.strength-3 .strength-bar:nth-child(-n + 3) {
+  background: hsl(60, 90%, 55%);
+}
+.strength-bars.strength-4 .strength-bar {
+  background: var(--color-success);
+}
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: 70px;
+  text-align: right;
+}
+
+.strength-label.weak {
+  color: var(--color-error);
+}
+.strength-label.fair {
+  color: var(--color-warning);
+}
+.strength-label.good {
+  color: hsl(60, 90%, 55%);
+}
+.strength-label.strong {
+  color: var(--color-success);
+}
+
+/* ============================================================
+   14. RADIO BUTTONS
+   ============================================================ */
+.radio-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.radio-option:hover {
+  border-color: hsl(262, 83%, 63%, 0.5);
+  background: hsl(262, 83%, 63%, 0.06);
+}
+
+.radio-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-custom {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.radio-custom::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-fast);
+}
+
+.radio-option input[type="radio"]:checked ~ .radio-custom {
+  border-color: var(--color-primary);
+}
+
+.radio-option input[type="radio"]:checked ~ .radio-custom::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.radio-option input[type="radio"]:checked ~ .radio-content .radio-label {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.radio-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: hsl(262, 83%, 63%, 0.1);
+}
+
+.radio-option input[type="radio"]:focus-visible ~ .radio-custom {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.radio-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radio-icon {
+  font-size: 1.1rem;
+}
+.radio-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-1);
+  transition: color var(--transition-fast);
+}
+
+/* ============================================================
+   15. CHECKBOXES
+   ============================================================ */
+.checkboxes-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  clear: both;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.checkbox-option:hover {
+  border-color: hsl(262, 83%, 63%, 0.4);
+  background: hsl(262, 83%, 63%, 0.04);
+}
+
+.checkbox-option--required {
+  border-color: hsl(262, 83%, 63%, 0.25);
+}
+
+.checkbox-option input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all var(--transition-fast);
+  position: relative;
+  background: var(--color-surface);
+}
+
+.checkbox-custom::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 8px;
+  height: 12px;
+  border: 2.5px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.checkbox-option input[type="checkbox"]:checked ~ .checkbox-custom {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox-option input[type="checkbox"]:checked ~ .checkbox-custom::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox-option:has(input:checked) {
+  border-color: hsl(262, 83%, 63%, 0.5);
+  background: hsl(262, 83%, 63%, 0.08);
+}
+
+.checkbox-option input[type="checkbox"]:focus-visible ~ .checkbox-custom {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.checkbox-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.checkbox-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-1);
+}
+
+.checkbox-desc {
+  font-size: 0.78rem;
+  color: var(--color-text-3);
+  line-height: 1.4;
+}
+
+.inline-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   16. BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow), var(--shadow-lg);
+  filter: brightness(1.1);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--lg {
+  padding: 0.9rem 2.5rem;
+  font-size: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Shimmer al hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(0, 0%, 100%, 0.25),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 120%;
+}
+
+/* Loader del botón */
+.btn-loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid hsl(0, 0%, 100%, 0.35);
+  border-top-color: white;
+  border-radius: var(--radius-full);
+  animation: spin 0.7s linear infinite;
+}
+
+.btn.is-loading .btn-text,
+.btn.is-loading .btn-icon {
+  display: none;
+}
+.btn.is-loading .btn-loader {
+  display: block;
+}
+.btn.is-loading {
+  pointer-events: none;
+}
+
+/* ============================================================
+   17. ACCIONES DEL FORMULARIO
+   ============================================================ */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+}
+
+.form-actions .btn {
+  width: 100%;
+  max-width: 380px;
+}
+
+.required-note {
+  font-size: 0.8rem;
+  color: var(--color-text-3);
+  text-align: center;
+}
+
+.login-prompt {
+  font-size: 0.9rem;
+  color: var(--color-text-2);
+}
+
+/* ============================================================
+   18. MODAL DE ÉXITO
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: hsl(222, 47%, 4%, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: var(--spacing-md);
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl);
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.modal-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+  animation: bounce 0.6s 0.3s ease both;
+}
+
+.modal-title {
+  font-size: 1.6rem;
+  color: var(--color-text-1);
+  margin-bottom: var(--spacing-md);
+}
+
+.modal-desc {
+  color: var(--color-text-2);
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.7;
+}
+
+.modal-actions .btn {
+  width: 100%;
+}
+
+/* ============================================================
+   19. FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  margin-top: var(--spacing-2xl);
+  background: hsl(222, 47%, 6%);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-heading);
+  color: var(--color-text-2);
+  font-size: 0.95rem;
+}
+
+.footer-copy {
+  color: var(--color-text-3);
+  font-size: 0.82rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--color-text-3);
+  transition: color var(--transition-fast);
+}
+.footer-links a:hover {
+  color: var(--color-text-1);
+}
+
+/* ============================================================
+   20. ANIMACIONES
+   ============================================================ */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shake para errores de validación */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+/* ============================================================
+   21. DISEÑO RESPONSIVO
+   ============================================================ */
+@media (max-width: 640px) {
+  .header-nav {
+    display: none;
+  }
+
+  .hero {
+    padding: var(--spacing-2xl) var(--spacing-md);
+  }
+
+  .hero-stats {
+    gap: var(--spacing-lg);
+  }
+
+  .form-fieldset {
+    padding: var(--spacing-lg);
+  }
+
+  .fields-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-group {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .radio-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   22. FOCUS VISIBLE GLOBAL (accesibilidad)
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

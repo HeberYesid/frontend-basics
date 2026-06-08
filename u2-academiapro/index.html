@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Plataforma de cursos online - Registro de estudiantes con información académica completa"
+    />
+    <meta
+      name="keywords"
+      content="cursos online, registro estudiantes, plataforma educativa, academia virtual"
+    />
+    <meta name="author" content="AcademiaPro" />
+    <title>AcademiaPro | Registro de Estudiante</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a href="#" class="logo" aria-label="AcademiaPro - Inicio">
+          <span class="logo-icon" aria-hidden="true">🎓</span>
+          <span class="logo-text">Academia<strong>Pro</strong></span>
+        </a>
+        <nav class="header-nav" aria-label="Navegación principal">
+          <a href="#" class="nav-link">Cursos</a>
+          <a href="#" class="nav-link">Instructores</a>
+          <a href="#" class="nav-link">Precios</a>
+          <a href="#" class="nav-link nav-link--cta">Iniciar sesión</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-badge" aria-label="Oferta especial"
+          >✨ Acceso gratuito por 30 días</span
+        >
+        <h1 id="hero-title" class="hero-title">
+          Empieza tu viaje de<br />
+          <span class="gradient-text">aprendizaje hoy</span>
+        </h1>
+        <p class="hero-subtitle">
+          Únete a más de <strong>50,000 estudiantes</strong> que ya están
+          transformando su carrera con nuestros cursos especializados.
+        </p>
+        <div class="hero-stats" aria-label="Estadísticas de la plataforma">
+          <div class="stat">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Cursos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">200+</span>
+            <span class="stat-label">Instructores</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Satisfacción</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MAIN - FORMULARIO ========== -->
+    <main id="main-content" class="main-wrapper">
+      <div class="form-container">
+        <!-- Indicador de progreso -->
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuenow="0"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Progreso del formulario"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+          <span class="progress-text" id="progressText">0% completado</span>
+        </div>
+
+        <!-- Título del formulario -->
+        <div class="form-header">
+          <h2 class="form-title">Crea tu cuenta</h2>
+          <p class="form-subtitle">
+            Completa todos los campos para comenzar tu experiencia de
+            aprendizaje
+          </p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FORMULARIO PRINCIPAL                                          -->
+        <!-- ============================================================ -->
+        <form
+          id="registrationForm"
+          class="registration-form"
+          novalidate
+          autocomplete="on"
+          aria-label="Formulario de registro de estudiante"
+        >
+          <!-- ======================================================== -->
+          <!-- FIELDSET 1: INFORMACIÓN PERSONAL                          -->
+          <!-- ======================================================== -->
+          <fieldset class="form-fieldset" id="fieldset-personal">
+            <legend class="fieldset-legend">
+              <span class="legend-icon" aria-hidden="true">👤</span>
+              Información Personal
+            </legend>
+
+            <div class="fields-grid fields-grid--2">
+              <!-- Nombre -->
+              <div class="field-group" id="field-firstName">
+                <label for="firstName" class="field-label">
+                  Nombre(s)
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    class="field-input"
+                    placeholder="Ej: María José"
+                    required
+                    autocomplete="given-name"
+                    autofocus
+                    aria-required="true"
+                    aria-describedby="firstName-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">✏️</span>
+                </div>
+                <span id="firstName-hint" class="field-hint"
+                  >Ingresa tu nombre tal como aparece en tu documento de
+                  identidad</span
+                >
+                <span
+                  class="field-error"
+                  id="firstName-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Apellido -->
+              <div class="field-group" id="field-lastName">
+                <label for="lastName" class="field-label">
+                  Apellido(s)
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    class="field-input"
+                    placeholder="Ej: González Torres"
+                    required
+                    autocomplete="family-name"
+                    aria-required="true"
+                    aria-describedby="lastName-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">✏️</span>
+                </div>
+                <span id="lastName-hint" class="field-hint"
+                  >Ingresa tu(s) apellido(s) oficial(es)</span
+                >
+                <span
+                  class="field-error"
+                  id="lastName-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Fecha de nacimiento -->
+              <div class="field-group" id="field-birthDate">
+                <label for="birthDate" class="field-label">
+                  Fecha de nacimiento
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="date"
+                    id="birthDate"
+                    name="birthDate"
+                    class="field-input"
+                    required
+                    min="1940-01-01"
+                    max="2010-12-31"
+                    autocomplete="bday"
+                    aria-required="true"
+                    aria-describedby="birthDate-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">📅</span>
+                </div>
+                <span id="birthDate-hint" class="field-hint"
+                  >Debes tener al menos 14 años para registrarte</span
+                >
+                <span
+                  class="field-error"
+                  id="birthDate-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Teléfono -->
+              <div class="field-group" id="field-phone">
+                <label for="phone" class="field-label">
+                  Teléfono de contacto
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="field-input"
+                    placeholder="Ej: +57 300 123 4567"
+                    required
+                    pattern="^\+?[\d\s\-]{7,15}$"
+                    autocomplete="tel"
+                    aria-required="true"
+                    aria-describedby="phone-hint phone-pattern"
+                  />
+                  <span class="input-icon" aria-hidden="true">📱</span>
+                </div>
+                <span id="phone-hint" class="field-hint"
+                  >Incluye código de país si es internacional</span
+                >
+                <span id="phone-pattern" class="field-hint"
+                  >Formato: +57 300 123 4567 o 3001234567</span
+                >
+                <span
+                  class="field-error"
+                  id="phone-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- País -->
+              <div class="field-group field-group--full" id="field-country">
+                <label for="country" class="field-label">
+                  País de residencia
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <select
+                    id="country"
+                    name="country"
+                    class="field-input field-select"
+                    required
+                    autocomplete="country"
+                    aria-required="true"
+                    aria-describedby="country-hint"
+                  >
+                    <option value="" disabled selected>
+                      -- Selecciona tu país --
+                    </option>
+                    <optgroup label="América Latina">
+                      <option value="AR">🇦🇷 Argentina</option>
+                      <option value="BO">🇧🇴 Bolivia</option>
+                      <option value="BR">🇧🇷 Brasil</option>
+                      <option value="CL">🇨🇱 Chile</option>
+                      <option value="CO">🇨🇴 Colombia</option>
+                      <option value="CR">🇨🇷 Costa Rica</option>
+                      <option value="CU">🇨🇺 Cuba</option>
+                      <option value="DO">🇩🇴 República Dominicana</option>
+                      <option value="EC">🇪🇨 Ecuador</option>
+                      <option value="SV">🇸🇻 El Salvador</option>
+                      <option value="GT">🇬🇹 Guatemala</option>
+                      <option value="HN">🇭🇳 Honduras</option>
+                      <option value="MX">🇲🇽 México</option>
+                      <option value="NI">🇳🇮 Nicaragua</option>
+                      <option value="PA">🇵🇦 Panamá</option>
+                      <option value="PY">🇵🇾 Paraguay</option>
+                      <option value="PE">🇵🇪 Perú</option>
+                      <option value="UY">🇺🇾 Uruguay</option>
+                      <option value="VE">🇻🇪 Venezuela</option>
+                    </optgroup>
+                    <optgroup label="España">
+                      <option value="ES">🇪🇸 España</option>
+                    </optgroup>
+                    <optgroup label="Otros">
+                      <option value="US">🇺🇸 Estados Unidos</option>
+                      <option value="CA">🇨🇦 Canadá</option>
+                      <option value="OTHER">🌍 Otro</option>
+                    </optgroup>
+                  </select>
+                  <span class="input-icon select-arrow" aria-hidden="true"
+                    >▾</span
+                  >
+                </div>
+                <span id="country-hint" class="field-hint"
+                  >Usaremos esto para personalizar el contenido disponible</span
+                >
+                <span
+                  class="field-error"
+                  id="country-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+            <!-- /fields-grid -->
+          </fieldset>
+
+          <!-- ======================================================== -->
+          <!-- FIELDSET 2: CUENTA Y SEGURIDAD                            -->
+          <!-- ======================================================== -->
+          <fieldset class="form-fieldset" id="fieldset-account">
+            <legend class="fieldset-legend">
+              <span class="legend-icon" aria-hidden="true">🔐</span>
+              Cuenta y Seguridad
+            </legend>
+
+            <div class="fields-grid fields-grid--2">
+              <!-- Email -->
+              <div class="field-group field-group--full" id="field-email">
+                <label for="email" class="field-label">
+                  Correo electrónico
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="field-input"
+                    placeholder="Ej: maria.gonzalez@correo.com"
+                    required
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="email-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">📧</span>
+                </div>
+                <span id="email-hint" class="field-hint"
+                  >Este será tu usuario de acceso a la plataforma</span
+                >
+                <span
+                  class="field-error"
+                  id="email-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Contraseña -->
+              <div class="field-group" id="field-password">
+                <label for="password" class="field-label">
+                  Contraseña
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="field-input"
+                    placeholder="Mínimo 8 caracteres"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                    aria-required="true"
+                    aria-describedby="password-hint password-strength-desc"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Mostrar contraseña"
+                    aria-controls="password"
+                    aria-pressed="false"
+                  >
+                    <span aria-hidden="true">👁️</span>
+                  </button>
+                </div>
+                <!-- Indicador de fortaleza de contraseña -->
+                <div
+                  class="password-strength"
+                  id="passwordStrength"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <div class="strength-bars" aria-hidden="true">
+                    <span class="strength-bar" id="sbar1"></span>
+                    <span class="strength-bar" id="sbar2"></span>
+                    <span class="strength-bar" id="sbar3"></span>
+                    <span class="strength-bar" id="sbar4"></span>
+                  </div>
+                  <span class="strength-label" id="strengthLabel"></span>
+                </div>
+                <span id="password-hint" class="field-hint"
+                  >Usa letras, números y símbolos para mayor seguridad</span
+                >
+                <span id="password-strength-desc" class="sr-only"></span>
+                <span
+                  class="field-error"
+                  id="password-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Confirmar contraseña -->
+              <div class="field-group" id="field-confirmPassword">
+                <label for="confirmPassword" class="field-label">
+                  Confirmar contraseña
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    class="field-input"
+                    placeholder="Repite tu contraseña"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                    aria-required="true"
+                    aria-describedby="confirmPassword-hint"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    id="toggleConfirmPassword"
+                    aria-label="Mostrar confirmación de contraseña"
+                    aria-controls="confirmPassword"
+                    aria-pressed="false"
+                  >
+                    <span aria-hidden="true">👁️</span>
+                  </button>
+                </div>
+                <span id="confirmPassword-hint" class="field-hint"
+                  >Ambas contraseñas deben coincidir</span
+                >
+                <span
+                  class="field-error"
+                  id="confirmPassword-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Perfil / URL personal -->
+              <div class="field-group field-group--full" id="field-website">
+                <label for="website" class="field-label">
+                  Sitio web o portafolio
+                  <span class="optional-tag">(opcional)</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="url"
+                    id="website"
+                    name="website"
+                    class="field-input"
+                    placeholder="Ej: https://mi-portafolio.com"
+                    autocomplete="url"
+                    aria-describedby="website-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">🔗</span>
+                </div>
+                <span id="website-hint" class="field-hint"
+                  >Comparte tu portafolio, LinkedIn o sitio profesional</span
+                >
+                <span
+                  class="field-error"
+                  id="website-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+            <!-- /fields-grid -->
+          </fieldset>
+
+          <!-- ======================================================== -->
+          <!-- FIELDSET 3: INFORMACIÓN ACADÉMICA                         -->
+          <!-- ======================================================== -->
+          <fieldset class="form-fieldset" id="fieldset-academic">
+            <legend class="fieldset-legend">
+              <span class="legend-icon" aria-hidden="true">📚</span>
+              Información Académica
+            </legend>
+
+            <div class="fields-grid fields-grid--2">
+              <!-- Nivel de estudios -->
+              <div class="field-group" id="field-studyLevel">
+                <label for="studyLevel" class="field-label">
+                  Nivel de estudios actual
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <select
+                    id="studyLevel"
+                    name="studyLevel"
+                    class="field-input field-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="studyLevel-hint"
+                  >
+                    <option value="" disabled selected>
+                      -- Selecciona tu nivel --
+                    </option>
+                    <option value="bachillerato">
+                      Bachillerato / Secundaria
+                    </option>
+                    <option value="tecnico">Técnico / Tecnólogo</option>
+                    <option value="pregrado">
+                      Pregrado / Universidad (en curso)
+                    </option>
+                    <option value="graduado">Graduado universitario</option>
+                    <option value="especializacion">Especialización</option>
+                    <option value="maestria">Maestría / Magíster</option>
+                    <option value="doctorado">Doctorado (PhD)</option>
+                    <option value="autodidacta">Autodidacta</option>
+                  </select>
+                  <span class="input-icon select-arrow" aria-hidden="true"
+                    >▾</span
+                  >
+                </div>
+                <span id="studyLevel-hint" class="field-hint"
+                  >Esto nos ayuda a recomendarte cursos adecuados</span
+                >
+                <span
+                  class="field-error"
+                  id="studyLevel-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Años de experiencia -->
+              <div class="field-group" id="field-experience">
+                <label for="experience" class="field-label">
+                  Años de experiencia en tecnología
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="experience"
+                    name="experience"
+                    class="field-input"
+                    placeholder="Ej: 3"
+                    min="0"
+                    max="50"
+                    autocomplete="off"
+                    aria-describedby="experience-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">💼</span>
+                </div>
+                <span id="experience-hint" class="field-hint"
+                  >Años laborando o estudiando en el área tecnológica (0 si eres
+                  principiante)</span
+                >
+                <span
+                  class="field-error"
+                  id="experience-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Área de interés principal (Radio buttons) -->
+              <div
+                class="field-group field-group--full"
+                id="field-interest"
+                role="group"
+                aria-labelledby="interest-legend"
+              >
+                <span id="interest-legend" class="field-label">
+                  Área de interés principal
+                  <span class="required-star" aria-hidden="true">*</span>
+                </span>
+                <div
+                  class="radio-group"
+                  role="radiogroup"
+                  aria-required="true"
+                  aria-describedby="interest-hint"
+                >
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="interest"
+                      value="web"
+                      required
+                      aria-required="true"
+                    />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">🌐</span>
+                      <span class="radio-label">Desarrollo Web</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="interest" value="mobile" />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">📱</span>
+                      <span class="radio-label">Desarrollo Móvil</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="interest" value="data" />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">📊</span>
+                      <span class="radio-label">Ciencia de Datos</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="interest" value="ai" />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">🤖</span>
+                      <span class="radio-label">Inteligencia Artificial</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="interest" value="cybersec" />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">🛡️</span>
+                      <span class="radio-label">Ciberseguridad</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="interest" value="cloud" />
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-content">
+                      <span class="radio-icon" aria-hidden="true">☁️</span>
+                      <span class="radio-label">Cloud & DevOps</span>
+                    </span>
+                  </label>
+                </div>
+                <span id="interest-hint" class="field-hint"
+                  >Selecciona el área donde más deseas profundizar</span
+                >
+                <span
+                  class="field-error"
+                  id="interest-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Horas disponibles por semana -->
+              <div class="field-group" id="field-hoursPerWeek">
+                <label for="hoursPerWeek" class="field-label">
+                  Horas disponibles por semana
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="hoursPerWeek"
+                    name="hoursPerWeek"
+                    class="field-input"
+                    placeholder="Ej: 10"
+                    min="1"
+                    max="168"
+                    autocomplete="off"
+                    aria-describedby="hoursPerWeek-hint"
+                  />
+                  <span class="input-icon" aria-hidden="true">⏰</span>
+                </div>
+                <span id="hoursPerWeek-hint" class="field-hint"
+                  >Cuántas horas a la semana puedes dedicar al estudio</span
+                >
+                <span
+                  class="field-error"
+                  id="hoursPerWeek-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+
+              <!-- Biografía / Presentación -->
+              <div class="field-group field-group--full" id="field-bio">
+                <label for="bio" class="field-label">
+                  Cuéntanos sobre ti
+                </label>
+                <textarea
+                  id="bio"
+                  name="bio"
+                  class="field-input field-textarea"
+                  placeholder="Ej: Soy Ingeniero de Sistemas con 3 años de experiencia en desarrollo backend. Me apasiona la inteligencia artificial y busco especializarme en MLOps..."
+                  rows="4"
+                  maxlength="500"
+                  autocomplete="off"
+                  aria-describedby="bio-hint bio-counter"
+                ></textarea>
+                <div class="textarea-footer">
+                  <span id="bio-hint" class="field-hint"
+                    >Comparte tu motivación y objetivos de aprendizaje</span
+                  >
+                  <span id="bio-counter" class="char-counter" aria-live="polite"
+                    >0 / 500</span
+                  >
+                </div>
+                <span
+                  class="field-error"
+                  id="bio-error"
+                  role="alert"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+            <!-- /fields-grid -->
+          </fieldset>
+
+          <!-- ======================================================== -->
+          <!-- FIELDSET 4: PREFERENCIAS Y TÉRMINOS                       -->
+          <!-- ======================================================== -->
+          <fieldset class="form-fieldset" id="fieldset-preferences">
+            <legend class="fieldset-legend">
+              <span class="legend-icon" aria-hidden="true">⚙️</span>
+              Preferencias y Términos
+            </legend>
+
+            <div class="checkboxes-container">
+              <!-- Notificaciones de nuevos cursos -->
+              <label class="checkbox-option" id="check-notifications">
+                <input
+                  type="checkbox"
+                  id="notifications"
+                  name="notifications"
+                  value="yes"
+                  aria-describedby="notifications-desc"
+                />
+                <span class="checkbox-custom" aria-hidden="true"></span>
+                <span class="checkbox-content">
+                  <span class="checkbox-label"
+                    >Recibir notificaciones de nuevos cursos</span
+                  >
+                  <span class="checkbox-desc" id="notifications-desc">
+                    Te alertaremos cuando se publiquen cursos en tu área de
+                    interés
+                  </span>
+                </span>
+              </label>
+
+              <!-- Newsletter -->
+              <label class="checkbox-option" id="check-newsletter">
+                <input
+                  type="checkbox"
+                  id="newsletter"
+                  name="newsletter"
+                  value="yes"
+                  aria-describedby="newsletter-desc"
+                />
+                <span class="checkbox-custom" aria-hidden="true"></span>
+                <span class="checkbox-content">
+                  <span class="checkbox-label"
+                    >Suscribirse al newsletter mensual</span
+                  >
+                  <span class="checkbox-desc" id="newsletter-desc">
+                    Artículos, recursos y tips de aprendizaje cada mes
+                  </span>
+                </span>
+              </label>
+
+              <!-- Compartir progreso -->
+              <label class="checkbox-option" id="check-shareProgress">
+                <input
+                  type="checkbox"
+                  id="shareProgress"
+                  name="shareProgress"
+                  value="yes"
+                  aria-describedby="shareProgress-desc"
+                />
+                <span class="checkbox-custom" aria-hidden="true"></span>
+                <span class="checkbox-content">
+                  <span class="checkbox-label"
+                    >Permitir mostrar mi progreso en el perfil público</span
+                  >
+                  <span class="checkbox-desc" id="shareProgress-desc">
+                    Tu porcentaje de avance y certificados serán visibles para
+                    otros usuarios
+                  </span>
+                </span>
+              </label>
+
+              <!-- Términos y condiciones (requerido) -->
+              <label
+                class="checkbox-option checkbox-option--required"
+                id="check-terms"
+              >
+                <input
+                  type="checkbox"
+                  id="terms"
+                  name="terms"
+                  value="accepted"
+                  required
+                  aria-required="true"
+                  aria-describedby="terms-desc"
+                />
+                <span class="checkbox-custom" aria-hidden="true"></span>
+                <span class="checkbox-content">
+                  <span class="checkbox-label">
+                    Acepto los
+                    <a
+                      href="#"
+                      class="inline-link"
+                      aria-label="Ver términos y condiciones"
+                      >Términos y Condiciones</a
+                    >
+                    y la
+                    <a
+                      href="#"
+                      class="inline-link"
+                      aria-label="Ver política de privacidad"
+                      >Política de Privacidad</a
+                    >
+                    <span class="required-star" aria-hidden="true">*</span>
+                  </span>
+                  <span class="checkbox-desc" id="terms-desc">
+                    Es obligatorio aceptar los términos para crear tu cuenta
+                  </span>
+                </span>
+              </label>
+
+              <!-- Mayores de edad -->
+              <label
+                class="checkbox-option checkbox-option--required"
+                id="check-ageConfirm"
+              >
+                <input
+                  type="checkbox"
+                  id="ageConfirm"
+                  name="ageConfirm"
+                  value="confirmed"
+                  required
+                  aria-required="true"
+                  aria-describedby="ageConfirm-desc"
+                />
+                <span class="checkbox-custom" aria-hidden="true"></span>
+                <span class="checkbox-content">
+                  <span class="checkbox-label">
+                    Confirmo que tengo al menos 14 años de edad
+                    <span class="required-star" aria-hidden="true">*</span>
+                  </span>
+                  <span class="checkbox-desc" id="ageConfirm-desc">
+                    Requerido por nuestra política de menores de edad
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- /checkboxes-container -->
+
+            <span
+              class="field-error"
+              id="terms-error"
+              role="alert"
+              aria-live="polite"
+            ></span>
+          </fieldset>
+
+          <!-- Nota de campos obligatorios -->
+          <p class="required-note" aria-label="Nota sobre campos obligatorios">
+            <span class="required-star" aria-hidden="true">*</span>
+            Campos marcados con asterisco son obligatorios
+          </p>
+
+          <!-- Botón de envío -->
+          <div class="form-actions">
+            <button
+              type="submit"
+              id="submitBtn"
+              class="btn btn--primary btn--lg"
+              aria-label="Crear cuenta en AcademiaPro"
+            >
+              <span class="btn-text">Crear mi cuenta gratis</span>
+              <span class="btn-icon" aria-hidden="true">🚀</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <p class="login-prompt">
+              ¿Ya tienes cuenta?
+              <a href="#" class="inline-link" aria-label="Ir a iniciar sesión"
+                >Inicia sesión aquí</a
+              >
+            </p>
+          </div>
+        </form>
+        <!-- /registration-form -->
+      </div>
+      <!-- /form-container -->
+    </main>
+
+    <!-- ========== MODAL DE ÉXITO ========== -->
+    <div
+      id="successModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-desc"
+      hidden
+    >
+      <div class="modal-box">
+        <div class="modal-icon" aria-hidden="true">🎉</div>
+        <h2 id="modal-title" class="modal-title">¡Bienvenido a AcademiaPro!</h2>
+        <p id="modal-desc" class="modal-desc">
+          Tu cuenta ha sido creada exitosamente. Revisa tu correo electrónico
+          para confirmar tu cuenta y comenzar a aprender.
+        </p>
+        <div class="modal-actions">
+          <button
+            type="button"
+            id="modalClose"
+            class="btn btn--primary"
+            aria-label="Cerrar mensaje de éxito"
+          >
+            ¡Empezar a aprender!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span aria-hidden="true">🎓</span>
+          <strong>AcademiaPro</strong>
+        </div>
+        <p class="footer-copy">
+          &copy; 2026 AcademiaPro. Todos los derechos reservados.
+        </p>
+        <nav class="footer-links" aria-label="Pie de página - enlaces legales">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Contacto</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="js/main.js"></script>
+    
+  </body>
+</html>
